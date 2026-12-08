@@ -1,6 +1,6 @@
 
 class HTMLNode:
-    def __init__(self, tag: str | None = None, value: str | None = None, children: object | None = None, props: dict | None = None, ) -> None:
+    def __init__(self, tag: str | None = None, value: str | None = None, children: list[object] | None = None, props: dict | None = None, ) -> None:
         self.tag = tag
         self.value = value
         self.children = children
@@ -24,11 +24,11 @@ class HTMLNode:
 
 class LeafNode(HTMLNode):
     def __init__(self, tag: str | None, value: str, props: dict | None = None) -> None:
-        super().__init__(tag, value, props)
+        super().__init__(tag, value, None, props)
 
     def to_html(self) -> str:
         if not self.value:
-            raise ValueError("No Value Found")
+            raise ValueError("No value found!")
 
         if not self.tag:
             return self.value
@@ -37,3 +37,23 @@ class LeafNode(HTMLNode):
 
     def __repr__(self) -> str:
         return (f"self: {self}\ntag: {self.tag}\nvalue: {self.value}\nprops: {self.props}")
+
+class ParentNode(HTMLNode):
+    def __init__(self, tag: str | None = None, children: list[object] | None = None, props: dict | None = None) -> None:
+        super().__init__(tag, None, children, props)
+
+    def to_html(self):
+        if not self.tag:
+            raise ValueError("No tag found!")
+
+        if not self.children:
+            raise ValueError("No childeren found!")
+
+        html_string = f"<{self.tag}>"
+        for child in self.children:
+            if isinstance(child, ParentNode):
+                html_string += child.to_html()
+            if isinstance(child, LeafNode):
+                html_string += child.to_html()
+        html_string += f"</{self.tag}>"
+        return html_string
