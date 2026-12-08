@@ -1,23 +1,23 @@
 
 class HTMLNode:
-    def __init__(self, tag: str | None = None, value: str | None = None, children: list[object] | None = None, props: dict | None = None, ) -> None:
+    def __init__(self, tag: str | None = None, value: str | None = None, children: list["HTMLNode"] | None = None, props: dict[str, str] | None = None, ) -> None:
         self.tag = tag
         self.value = value
         self.children = children
         self.props = props
 
     def to_html(self):
-        raise NotImplementedError
+        raise NotImplementedError("Not implemented!")
 
-    def props_to_html(self) -> str | None:
+    def props_to_html(self) -> str:
         if not self.props:
             return ""
 
-        prop = ""
+        props = ""
         for key in self.props:
             value = self.props[key]
-            prop += f' {key}="{value}"'
-        return prop
+            props += f' {key}="{value}"'
+        return props
 
     def __repr__(self) -> str:
         return (f"self: {self}\ntag: {self.tag}\nvalue: {self.value}\nchilderen: {self.children}\nprops: {self.props}")
@@ -39,7 +39,7 @@ class LeafNode(HTMLNode):
         return (f"self: {self}\ntag: {self.tag}\nvalue: {self.value}\nprops: {self.props}")
 
 class ParentNode(HTMLNode):
-    def __init__(self, tag: str | None = None, children: list[object] | None = None, props: dict | None = None) -> None:
+    def __init__(self, tag: str | None = None, children: list[HTMLNode] | None = None, props: dict | None = None) -> None:
         super().__init__(tag, None, children, props)
 
     def to_html(self):
