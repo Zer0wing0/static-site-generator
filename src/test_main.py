@@ -1,6 +1,6 @@
 import unittest
 from textnode import *
-from main import split_nodes_delimiter
+from main import *
 
 class TestMainFunctions(unittest.TestCase):
     def test_split_nodes_delimiter_bold(self):
@@ -86,13 +86,38 @@ class TestMainFunctions(unittest.TestCase):
         ])
 
     def test_split_nodes_delimiter_multiple_passes(self):
-            nodes = [TextNode("This is text with a **bold word** and a `code block` word.", TextType.TEXT)]
-            split_nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
-            split_nodes = split_nodes_delimiter(split_nodes, "`", TextType.CODE)
-            self.assertEqual(split_nodes, [
-                TextNode("This is text with a ", TextType.TEXT),
-                TextNode("bold word", TextType.BOLD),
-                TextNode(" and a ", TextType.TEXT),
-                TextNode("code block", TextType.CODE),
-                TextNode(" word.", TextType.TEXT),
-            ])
+        nodes = [TextNode("This is text with a **bold word** and a `code block` word.", TextType.TEXT)]
+        split_nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
+        split_nodes = split_nodes_delimiter(split_nodes, "`", TextType.CODE)
+        self.assertEqual(split_nodes, [
+            TextNode("This is text with a ", TextType.TEXT),
+            TextNode("bold word", TextType.BOLD),
+            TextNode(" and a ", TextType.TEXT),
+            TextNode("code block", TextType.CODE),
+            TextNode(" word.", TextType.TEXT),
+        ])
+
+    # Image/Link tests
+    def test_extract_markdown_images(self):
+        matches = extract_markdown_images(
+            "This is text with an ![image](https://i.imgur.com/zjjcJKZ.png)"
+        )
+        self.assertListEqual([("image", "https://i.imgur.com/zjjcJKZ.png")], matches)
+
+    def test_extract_markdown_links(self):
+        matches = extract_markdown_links(
+            "This is text with a link [to boot dev](https://www.boot.dev)"
+        )
+        self.assertListEqual([("to boot dev", "https://www.boot.dev")], matches)
+
+    def test_extract_markdown_images_with_links(self):
+        matches = extract_markdown_images(
+                    "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and a [to youtube](https://www.youtube.com/@bootdotdev)"
+                )
+        self.assertListEqual([("rick roll", "https://i.imgur.com/aKaOqIh.gif")], matches)
+
+    def test_extract_markdown_links_with_images(self):
+        matches = extract_markdown_links(
+                    "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and a [to youtube](https://www.youtube.com/@bootdotdev)"
+                )
+        self.assertListEqual([("to youtube", "https://www.youtube.com/@bootdotdev")], matches)
