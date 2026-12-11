@@ -290,4 +290,27 @@ class TestMainFunctions(unittest.TestCase):
             TextNode("This is link](https://boot.dev) with a ", TextType.TEXT),
             TextNode("code block", TextType.CODE),
         ])
-            
+
+    # Split blocks tests
+    def test_markdown_to_blocks(self):
+        md = """This is **bolded** paragraph
+
+This is another paragraph with _italic_ text and `code` here
+This is the same paragraph on a new line
+
+- This is a list
+- with items"""
+        blocks = markdown_to_blocks(md)
+        self.assertEqual(
+            blocks,
+            [
+                "This is **bolded** paragraph",
+                "This is another paragraph with _italic_ text and `code` here\nThis is the same paragraph on a new line",
+                "- This is a list\n- with items",
+            ],
+        ) 
+
+    def test_markdown_to_blocks_empty(self):
+        md = ""
+        with self.assertRaises(ValueError):
+            markdown_to_blocks(md)

@@ -4,14 +4,29 @@ from textnode import *
 def main ():
     text1 = "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and ![obi wan](https://i.imgur.com/fJRm4Vk.jpeg)"
     text2 = "This is text with a link [to boot dev](https://www.boot.dev) and [to youtube](https://www.youtube.com/@bootdotdev)"
-    #text_type = TextType.BOLD
-    #url = "Google.com"
+    text3 = """This is **bolded** paragraph
 
-    #textnode = TextNode(text, text_type, url)
-    #print(textnode.__repr__())
-    #extract_markdown_images(text1)
-    #extract_markdown_images(text2)
-    #print(split_nodes_image([TextNode(text1, TextType.TEXT)]))
+This is another paragraph with _italic_ text and `code` here
+This is the same paragraph on a new line
+
+- This is a list
+- with items"""
+
+    blocks = markdown_to_blocks(text3)
+    for block in blocks:
+        print(f"+ block:\n{block}")
+
+
+def markdown_to_blocks(markdown: str) -> list[str]:
+    if not markdown:
+        raise ValueError("Imput missing!")
+    
+    blocks = markdown.split("\n\n")
+    for i, block in enumerate(blocks):
+        if not block:
+            blocks.pop(i)            
+        block = block.strip()
+    return blocks
 
 
 def text_to_textnodes(text: str) -> list[TextNode]:
