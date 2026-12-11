@@ -9,9 +9,12 @@ def main ():
 
     #textnode = TextNode(text, text_type, url)
     #print(textnode.__repr__())
-    extract_markdown_links(text1)
-    extract_markdown_links(text2)
-    
+    #extract_markdown_images(text1)
+    #extract_markdown_images(text2)
+    #print(split_nodes_image([TextNode(text1, TextType.TEXT)]))
+
+
+# TextNode splitters    
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     if not old_nodes or not delimiter or not text_type:
         raise ValueError("Imput missing!")
@@ -43,12 +46,78 @@ def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: 
 
     return new_nodes
 
+def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
+    if not old_nodes:
+        raise ValueError("Imput missing!")
+
+    new_nodes: list[TextNode] = []
+    for old_node in old_nodes:
+        if not old_node.text:
+            continue
+        
+        if old_node.text_type != TextType.TEXT:
+            new_nodes.append(old_node)
+            continue
+
+        images = extract_markdown_images(old_node.text)
+        if not images:
+            new_nodes.append(old_node)
+            continue
+
+        remaining_text = old_node.text
+        for image in images:
+            sections = remaining_text.split(rf"![{image[0]}]({image[1]})" , 1)
+            if sections[0]:
+                            new_nodes.append(TextNode(sections[0], TextType.TEXT))
+            new_nodes.append(TextNode(image[0], TextType.IMAGE, image[1]))
+            remaining_text = sections[1]
+        if remaining_text:
+            new_nodes.append(TextNode(remaining_text, TextType.TEXT))
+
+    if not new_nodes:
+        return old_nodes    
+    return new_nodes
+
+
+def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
+    if not old_nodes:
+        raise ValueError("Imput missing!")
+
+    new_nodes: list[TextNode] = []
+    for old_node in old_nodes:
+        if not old_node.text:
+            continue
+        
+        if old_node.text_type != TextType.TEXT:
+            new_nodes.append(old_node)
+            continue
+
+        links = extract_markdown_links(old_node.text)
+        if not links:
+            new_nodes.append(old_node)
+            continue
+
+        remaining_text = old_node.text
+        for link in links:
+            sections = remaining_text.split(rf"[{link[0]}]({link[1]})" , 1)
+            if sections[0]:
+                new_nodes.append(TextNode(sections[0], TextType.TEXT))
+            new_nodes.append(TextNode(link[0], TextType.LINK, link[1]))
+            remaining_text = sections[1]
+        if remaining_text:
+            new_nodes.append(TextNode(remaining_text, TextType.TEXT))
+
+    if not new_nodes:
+        return old_nodes    
+    return new_nodes
+
+
+# String operators
 def extract_markdown_images(text: str) -> list[tuple]:
     if not text:
         raise ValueError("Imput missing!")
 
-    matches = re.findall(r"(?<=!)\[([^\]\n]*)\]\(([^)\n]*)\)", text)
-    #print("\n+", matches, "\n"))
+    matches = re.findall(r"!\[([^\]\n]*)\]\(([^)\n]*)\)", text)
     return matches
 
 def extract_markdown_links(text: str) -> list[tuple]:
@@ -56,8 +125,8 @@ def extract_markdown_links(text: str) -> list[tuple]:
         raise ValueError("Imput missing!")
 
     matches = re.findall(r"(?<!!)\[([^\]\n]*)\]\(([^)\n]*)\)", text)
-    #print("\n+", matches, "\n")
     return matches
+
 
 if __name__ == "__main__":
     main()
