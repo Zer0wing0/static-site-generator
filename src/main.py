@@ -14,6 +14,16 @@ def main ():
     #print(split_nodes_image([TextNode(text1, TextType.TEXT)]))
 
 
+def text_to_textnodes(text: str) -> list[TextNode]:
+    nodes = [TextNode(text, TextType.TEXT)]
+    nodes = split_nodes_delimiter(nodes, "**",TextType.BOLD)
+    nodes = split_nodes_delimiter(nodes, "_",TextType.ITALIC)
+    nodes = split_nodes_delimiter(nodes, "`",TextType.CODE)
+    nodes = split_nodes_image(nodes)
+    nodes = split_nodes_link(nodes)
+    return nodes
+
+
 # TextNode splitters    
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     if not old_nodes or not delimiter or not text_type:
