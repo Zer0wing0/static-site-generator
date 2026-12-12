@@ -22,11 +22,13 @@ def markdown_to_blocks(markdown: str) -> list[str]:
         raise ValueError("Imput missing!")
     
     blocks = markdown.split("\n\n")
-    for i, block in enumerate(blocks):
+    filtered_blocks = []
+    for block in blocks:
         if not block:
-            blocks.pop(i)            
+            continue       
         block = block.strip()
-    return blocks
+        filtered_blocks.append(block)
+    return filtered_blocks
 
 
 def text_to_textnodes(text: str) -> list[TextNode]:
