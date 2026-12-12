@@ -1,20 +1,19 @@
 import re
 from textnode import *
+from blocktype import block_to_blocktype
 
 def main ():
     text1 = "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and ![obi wan](https://i.imgur.com/fJRm4Vk.jpeg)"
     text2 = "This is text with a link [to boot dev](https://www.boot.dev) and [to youtube](https://www.youtube.com/@bootdotdev)"
-    text3 = """This is **bolded** paragraph
-
-This is another paragraph with _italic_ text and `code` here
-This is the same paragraph on a new line
-
-- This is a list
-- with items"""
+    text3 = """
+>quotes line 1.
+> quotes line 2?
+> quotes line3!
+"""
 
     blocks = markdown_to_blocks(text3)
     for block in blocks:
-        print(f"+ block:\n{block}")
+        block_to_blocktype(block)
 
 
 def markdown_to_blocks(markdown: str) -> list[str]:
