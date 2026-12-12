@@ -11,25 +11,22 @@ class BlockType(Enum):
 
 
 def block_to_blocktype(block: str) -> BlockType:
-    if not block:
-        raise ValueError("Imput missing!")
-
     if re.match(r"^#{1,6} ", block):
         return BlockType.HEADING
 
-    if block.startswith("```") and block.endswith("```"):
+    if block.startswith("```") and block.endswith("```") and len(block) > 6:
         return BlockType.CODE
 
     lines = block.split("\n")
     checks = set()
     
-    for line in lines:
+    for i, line in enumerate(lines, start=1):
         match line:
             case s if re.match(r"^(> ?)", s):
                 checks.add(">")
             case s if re.match(r"^(- )", s):
                 checks.add("-")
-            case s if re.match(r"^(\d\. )", s):
+            case s if re.match(rf"^({i}\. )", s):
                 checks.add(".")
             case _:
                 checks.add("x")

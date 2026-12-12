@@ -18,7 +18,7 @@ def main ():
 
 def markdown_to_blocks(markdown: str) -> list[str]:
     if not markdown:
-        raise ValueError("Imput missing!")
+        raise ValueError("input missing!")
     
     blocks = markdown.split("\n\n")
     filtered_blocks = []
@@ -43,7 +43,7 @@ def text_to_textnodes(text: str) -> list[TextNode]:
 # TextNode splitters    
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     if not old_nodes or not delimiter or not text_type:
-        raise ValueError("Imput missing!")
+        raise ValueError("input missing!")
 
     new_nodes: list[TextNode] = []
     for old_node in old_nodes:
@@ -74,7 +74,7 @@ def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: 
 
 def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
     if not old_nodes:
-        raise ValueError("Imput missing!")
+        raise ValueError("input missing!")
 
     new_nodes: list[TextNode] = []
     for old_node in old_nodes:
@@ -107,7 +107,7 @@ def split_nodes_image(old_nodes: list[TextNode]) -> list[TextNode]:
 
 def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
     if not old_nodes:
-        raise ValueError("Imput missing!")
+        raise ValueError("input missing!")
 
     new_nodes: list[TextNode] = []
     for old_node in old_nodes:
@@ -141,14 +141,14 @@ def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
 # String operators
 def extract_markdown_images(text: str) -> list[tuple]:
     if not text:
-        raise ValueError("Imput missing!")
+        raise ValueError("input missing!")
 
     matches = re.findall(r"!\[([^\]\n]*)\]\(([^)\n]*)\)", text)
     return matches
 
 def extract_markdown_links(text: str) -> list[tuple]:
     if not text:
-        raise ValueError("Imput missing!")
+        raise ValueError("input missing!")
 
     matches = re.findall(r"(?<!!)\[([^\]\n]*)\]\(([^)\n]*)\)", text)
     return matches
