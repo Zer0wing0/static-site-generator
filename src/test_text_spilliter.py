@@ -3,7 +3,7 @@ from textnode import *
 from text_splitter import *
 
 
-class TestMainFunctions(unittest.TestCase):
+class TestTextSplitterFunctions(unittest.TestCase):
     # TextNode spliting tests (Style)
     def test_split_nodes_delimiter_bold(self):
         node = TextNode("This is text with a **bold** word", TextType.TEXT)
