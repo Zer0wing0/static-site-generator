@@ -33,10 +33,10 @@ class LeafNode(HTMLNode):
         if not self.tag:
             return self.value
 
-        return f"<{self.tag}>{self.value}</{self.tag}>"
+        return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 
     def __repr__(self) -> str:
-        return (f"self: {self}\ntag: {self.tag}\nvalue: {self.value}\nprops: {self.props}")
+        return (f"LeafNode(tag: {self.tag}\nvalue: {self.value}\nprops: {self.props})")
 
 class ParentNode(HTMLNode):
     def __init__(self, tag: str | None = None, children: list[HTMLNode] | None = None, props: dict | None = None) -> None:
@@ -55,4 +55,4 @@ class ParentNode(HTMLNode):
         return f"<{self.tag}{self.props_to_html()}>{children_html}</{self.tag}>"
 
     def __repr__(self) -> str:
-        return f"ParentNode({self.tag}, children: {self.children}, {self.props})"
+        return f"ParentNode({self.tag}\nchildren: {self.children}\n{self.props})"
