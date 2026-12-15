@@ -49,11 +49,10 @@ class ParentNode(HTMLNode):
         if not self.children:
             raise ValueError("No childeren found!")
 
-        html_string = f"<{self.tag}>"
+        children_html = ""
         for child in self.children:
-            if isinstance(child, ParentNode):
-                html_string += child.to_html()
-            if isinstance(child, LeafNode):
-                html_string += child.to_html()
-        html_string += f"</{self.tag}>"
-        return html_string
+            children_html += child.to_html()
+        return f"<{self.tag}{self.props_to_html()}>{children_html}</{self.tag}>"
+
+    def __repr__(self) -> str:
+        return f"ParentNode({self.tag}, children: {self.children}, {self.props})"

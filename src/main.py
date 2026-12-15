@@ -17,6 +17,25 @@ def main ():
         block_to_blocktype(block)
 
 
+"""def markdown_to_html_node(markdown: str) -> HTMLNode:
+    blocks = markdown_to_blocks(markdown)
+
+    for block in blocks:
+        block_type = block_to_blocktype(block)
+
+
+
+def text_to_children(text: str) -> list[HTMLNode]:
+    block_type = block_to_blocktype(text)
+
+    match block_type:
+        case BlockType.PARAGRAPH:
+            text_nodes = text_to_textnodes(text)
+            tag = "p"
+        case BlockType.HEADING:
+
+    #->list[TextNode]
+"""
 
 
 # ???
