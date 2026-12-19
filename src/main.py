@@ -1,23 +1,29 @@
-import re
-from textnode import *
-from htmlnode import *
-from blocktype import *
-from text_splitter import *
+import shutil
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = PROJECT_DIR / "static"
+PUBLIC_DIR = PROJECT_DIR / "public"
 
 def main ():
-    text1 = "This is text with a ![rick roll](https://i.imgur.com/aKaOqIh.gif) and ![obi wan](https://i.imgur.com/fJRm4Vk.jpeg)"
-    text2 = "This is text with a link [to boot dev](https://www.boot.dev) and [to youtube](https://www.youtube.com/@bootdotdev)"
-    text3 = """
->quotes line 1.
-> quotes line 2?
-> quotes line3!
-"""
-
-    blocks = markdown_to_blocks(text3)
-    for block in blocks:
-        block_to_blocktype(block)
+    copy_static_to_public(STATIC_DIR, PUBLIC_DIR)
 
 
+def copy_static_to_public(src: Path, dest: Path):
+    if dest.exists():
+        shutil.rmtree(Path(dest))
+
+    dest.mkdir()
+    print(f"- creating dir at: {dest}")
+    if src.is_dir():
+        for obj in src.iterdir():
+            print(f"+ object: {obj.name}")
+
+            if obj.is_file():
+                shutil.copy2(obj, dest)
+            elif obj.is_dir():
+                copy_static_to_public(obj, dest / obj.name)
+        
 
 if __name__ == "__main__":
     main()
