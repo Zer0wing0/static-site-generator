@@ -3,17 +3,18 @@ import shutil
 from pathlib import Path
 from markdown_parse import *
 
+
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = PROJECT_DIR / "static"
+CONTENT_DIR = PROJECT_DIR / "content"
 PUBLIC_DIR = PROJECT_DIR / "public"
-
-FROM = PROJECT_DIR / "content/index.md"
 TEMPLATE = PROJECT_DIR / "template.html"
-DEST = PUBLIC_DIR / "index.html"
+
 
 def main ():
     copy_static_to_public(STATIC_DIR, PUBLIC_DIR)
-    generate_page(FROM, TEMPLATE, DEST)
+    generate_pages_recursive(CONTENT_DIR, TEMPLATE, PUBLIC_DIR)
+    #generate_page(FROM, TEMPLATE, DEST)
 
 
 def copy_static_to_public(src: Path, dest: Path):
@@ -29,6 +30,18 @@ def copy_static_to_public(src: Path, dest: Path):
                 copy_static_to_public(obj, dest / obj.name)
 
 
+def generate_pages_recursive(dir_path_content: Path, template_path: Path, dest_dir_path: Path):
+    for subdir in dir_path_content.iterdir():
+        src_path = dir_path_content / subdir
+        dst_path = dest_dir_path / subdir.name
+
+        if subdir.suffix.lower() == ".md":
+            dst_path = dst_path.with_suffix(".html")
+            generate_page(src_path, template_path, dst_path)
+        elif subdir.is_dir():
+            generate_pages_recursive(src_path, template_path, dst_path)
+
+
 def generate_page(from_path: Path, template_path: Path, dest_path: Path):
     print(f"Generating page from {from_path} to {dest_path} using {template_path}")
     
@@ -40,6 +53,8 @@ def generate_page(from_path: Path, template_path: Path, dest_path: Path):
     title = extract_title(markdown)
     template = re.sub("{{ Title }}", title, template)
     template = re.sub("{{ Content }}", html, template)
+
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(dest_path, "w") as f:
         f.write(template)
