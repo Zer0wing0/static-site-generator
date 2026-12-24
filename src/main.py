@@ -56,8 +56,8 @@ def generate_page(from_path: Path, template_path: Path, dest_path: Path, basepat
     title = extract_title(markdown)
     template = re.sub("{{ Title }}", title, template)
     template = re.sub("{{ Content }}", html, template)
-    template = re.sub('href="/', f'href="{basepath}', template)
-    template = re.sub('src="/', f'src="{basepath}', template)
+    template = re.sub('href="/', f'href="{basepath}/', template)
+    template = re.sub('src="/', f'src="{basepath}/', template)
 
     dest_path.parent.mkdir(parents=True, exist_ok=True)
 
